@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine</title>
+  <style>
+    :root {
+      --pink-1: #ffd5e5;
+      --pink-2: #ff8fba;
+      --pink-3: #ff4f95;
+      --card: rgba(255, 255, 255, 0.9);
+      --text: #7a1748;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      color: var(--text);
+      overflow: hidden;
+      background: radial-gradient(circle at top, #ffe6f0 0%, #ffc4da 45%, #ff9fc4 100%);
+      display: grid;
+      place-items: center;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: var(--pink-3);
+      transform: rotate(45deg);
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { left: -12px; }
+    .heart::after { top: -12px; }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(20vh) rotate(45deg) scale(0.9);
+        opacity: 0;
+      }
+      20% { opacity: 0.35; }
+      to {
+        transform: translateY(-120vh) rotate(45deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 840px);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 20px 45px rgba(122, 23, 72, 0.2);
+      padding: 2rem;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .question h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+    }
+
+    .question p {
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+
+    .btn-row {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(122, 23, 72, 0.2);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff4f95, #ff1e78);
+      color: #fff;
+    }
+
+    .content {
+      display: none;
+      text-align: left;
+      animation: fadeIn 420ms ease;
+    }
+
+    .content h2 {
+      margin-top: 0;
+      text-align: center;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    }
+
+    .quotes {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .quote {
+      padding: 0.9rem 1rem;
+      border-left: 4px solid #ff4f95;
+      background: #fff3f8;
+      border-radius: 10px;
+      font-style: italic;
+    }
+
+    .photo-guide {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: inset 0 0 0 1px #ffd0e3;
+    }
+
+    .photo-guide h3 {
+      margin-top: 0;
+      margin-bottom: 0.25rem;
+      text-align: center;
+    }
+
+    .photo-guide p {
+      margin-top: 0.25rem;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .frames {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .frame {
+      background: linear-gradient(180deg, #fff 0%, #ffe8f1 100%);
+      border: 8px solid #ffc4da;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 10px 22px rgba(122, 23, 72, 0.15);
+      text-align: center;
+    }
+
+    .frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .frame small {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      color: #9f3a69;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <section class="card">
+    <div class="question" id="questionBox">
+      <h1>Will you be my valentine? 💖</h1>
+      <p>Only two options are available... Yes or Yes!</p>
+      <div class="btn-row">
+        <button class="yes" id="yesOne">Yes</button>
+        <button class="yes" id="yesTwo">Yes</button>
+      </div>
+    </div>
+
+    <div class="content" id="loveContent">
+      <h2>Happy Valentine's Day 💕</h2>
+      <div class="quotes">
+        <div class="quote">Happy Valentine's Day to the love of my life. You make every day brighter just by being you.</div>
+        <div class="quote">Love is composed of a single soul inhabiting two bodies.</div>
+        <div class="quote">I love you to the moon and back.</div>
+        <div class="quote">Like the stars in the night sky, your love lights up my darkest days.</div>
+      </div>
+
+      <div class="photo-guide">
+        <h3>Portrait Photo Frames</h3>
+        <p>Recommended image size per frame: <strong>900 × 1200 px</strong> (3:4 portrait).</p>
+        <p>To change images, replace the <code>src="..."</code> values in the 3 <code>&lt;img&gt;</code> tags below.</p>
+        <div class="frames">
+          <figure class="frame">
+            <img src="https://images.unsplash.com/photo-1524255684952-d7185b509571?auto=format&fit=crop&w=900&q=80" alt="Portrait frame 1" />
+            <small>Frame 1 — change this <code>src</code></small>
+          </figure>
+          <figure class="frame">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Portrait frame 2" />
+            <small>Frame 2 — change this <code>src</code></small>
+          </figure>
+          <figure class="frame">
+            <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=900&q=80" alt="Portrait frame 3" />
+            <small>Frame 3 — change this <code>src</code></small>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+    for (let i = 0; i < 36; i++) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.bottom = `${-20 - Math.random() * 80}px`;
+      heart.style.animationDuration = `${8 + Math.random() * 10}s`;
+      heart.style.animationDelay = `${Math.random() * 8}s`;
+      heart.style.transform = `scale(${0.65 + Math.random() * 1.1}) rotate(45deg)`;
+      heartsContainer.appendChild(heart);
+    }
+
+    const questionBox = document.getElementById("questionBox");
+    const loveContent = document.getElementById("loveContent");
+
+    function revealContent() {
+      questionBox.style.display = "none";
+      loveContent.style.display = "block";
+      document.body.style.overflow = "auto";
+    }
+
+    document.getElementById("yesOne").addEventListener("click", revealContent);
+    document.getElementById("yesTwo").addEventListener("click", revealContent);
+  </script>
+</body>
+</html>
